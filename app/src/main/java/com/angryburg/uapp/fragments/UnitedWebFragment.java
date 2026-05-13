@@ -86,10 +86,11 @@ public class UnitedWebFragment extends Fragment {
                 WebView webview = res.findViewById(R.id.main_webkit);
                 webview.setBackgroundColor(Color.rgb(0, 0, 0));
                 webview.getSettings().setJavaScriptEnabled(true);
-                webview.getSettings().setAllowFileAccess(true);
+                // The WebView only ever navigates to dangeru.us / awoo endpoints
+                // and a small allow-list enforced below in shouldOverrideUrlLoading,
+                // so it never legitimately needs to load file:// URLs.
+                webview.getSettings().setAllowFileAccess(false);
                 // webview.getSettings().setDomStorageEnabled(true);
-                // webview.getSettings().setAllowFileAccessFromFileURLs(true);
-                // webview.getSettings().setAllowUniversalAccessFromFileURLs(true);
                 webview.addJavascriptInterface(new UnitedPropertiesIf((AppCompatActivity) getActivity()), "unitedPropertiesIf");
                 UnitedWebFragmentWebViewClient client = new UnitedWebFragmentWebViewClient();
                 webview.setWebViewClient(client);
